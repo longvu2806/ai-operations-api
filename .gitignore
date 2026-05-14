@@ -1,0 +1,18 @@
+# Môi trường ảo Python
+venv/
+env/
+.venv/
+
+# Biến môi trường và bảo mật (CỰC KỲ QUAN TRỌNG)
+.env
+.env.*
+
+# Các file cache của Python (Làm rác Git)
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE và OS files
+.vscode/
+.idea/
+.DS_Store
