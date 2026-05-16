@@ -1,6 +1,6 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
-from app.core.config import settings
+from core.config import settings
 
 # Khởi tạo Engine với Connection Pooling
 engine = create_engine(
@@ -22,4 +22,4 @@ def get_db():
     try:
         yield db
     finally:
-        db.close()
+        db.close()  
