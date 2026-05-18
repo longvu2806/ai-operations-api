@@ -9,7 +9,7 @@ class Settings(BaseSettings):
     DATABASE_URL: str
     
     # AI / LLM Configuration (Dành cho Feature A NLP-to-SQL)
-    OPENAI_API_KEY: Optional[str] = None
+    GOOGLE_API_KEY: str
     
     class Config:
         env_file = ".env"
