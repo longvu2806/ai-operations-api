@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Chatbot - LogiAI Predict</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,600;9..40,700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container": "#e5eeff",
+                      "on-tertiary-fixed-variant": "#842225",
+                      "secondary-fixed": "#dde1ff",
+                      "on-primary-container": "#00422b",
+                      "inverse-primary": "#4edea3",
+                      "tertiary-fixed": "#ffdad7",
+                      "on-tertiary-container": "#711419",
+                      "surface-container-low": "#eff4ff",
+                      "secondary-fixed-dim": "#b8c4ff",
+                      "on-background": "#0b1c30",
+                      "primary-fixed": "#6ffbbe",
+                      "surface-variant": "#d3e4fe",
+                      "surface": "#f8f9ff",
+                      "tertiary-fixed-dim": "#ffb3af",
+                      "primary": "#006c49",
+                      "tertiary": "#a43a3a",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-fixed": "#002113",
+                      "outline-variant": "#bbcabf",
+                      "surface-container-high": "#dce9ff",
+                      "error-container": "#ffdad6",
+                      "secondary": "#3755c3",
+                      "inverse-on-surface": "#eaf1ff",
+                      "inverse-surface": "#213145",
+                      "on-secondary-fixed-variant": "#173bab",
+                      "primary-fixed-dim": "#4edea3",
+                      "on-primary-fixed-variant": "#005236",
+                      "surface-dim": "#cbdbf5",
+                      "outline": "#6c7a71",
+                      "surface-container-highest": "#d3e4fe",
+                      "on-surface": "#0b1c30",
+                      "on-secondary-fixed": "#001453",
+                      "surface-bright": "#f8f9ff",
+                      "primary-container": "#10b981",
+                      "on-secondary-container": "#00217a",
+                      "secondary-container": "#708cfd",
+                      "on-surface-variant": "#3c4a42",
+                      "on-secondary": "#ffffff",
+                      "on-tertiary-fixed": "#410005",
+                      "on-tertiary": "#ffffff",
+                      "surface-tint": "#006c49",
+                      "on-error-container": "#93000a",
+                      "background": "#f8f9ff",
+                      "on-primary": "#ffffff",
+                      "tertiary-container": "#fc7c78",
+                      "on-error": "#ffffff",
+                      "error": "#ba1a1a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "section-gap": "32px",
+                      "unit": "4px",
+                      "container-padding": "24px",
+                      "gutter": "16px",
+                      "card-padding": "20px"
+              },
+              "fontFamily": {
+                      "display-lg": ["DM Sans"],
+                      "data-mono": ["Inter"],
+                      "headline-lg-mobile": ["DM Sans"],
+                      "body-md": ["Inter"],
+                      "headline-lg": ["DM Sans"],
+                      "title-md": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-md": ["DM Sans"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "data-mono": ["14px", {"lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "title-md": ["18px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+        body { background-color: #F8FAFC; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes pulseSoft { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 108, 73, 0.4); } 50% { transform: scale(1.05); box-shadow: 0 0 0 8px rgba(0, 108, 73, 0); } }
+        @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
+
+        .animate-fade-in { animation: fadeIn 0.6s ease-out forwards; }
+        .animate-slide-up { animation: slideUp 0.5s ease-out forwards; }
+        .animate-thinking { animation: pulseSoft 2s infinite ease-in-out; }
+        .hover-pop:hover span { animation: pop 0.3s ease-in-out; }
+
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.3s; }
+        .stagger-3 { animation-delay: 0.5s; }
+        .stagger-4 { animation-delay: 0.7s; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .animate-fade-in, .animate-slide-up, .animate-thinking, .hover-pop:hover span {
+                animation: none !important;
+                transition: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md h-screen flex overflow-hidden">
+<!-- SideNavBar (Desktop) -->
+<aside class="hidden md:flex flex-col bg-surface dark:bg-inverse-surface border-r border-outline-variant dark:border-outline h-screen w-64 fixed left-0 top-0 p-gutter z-40 animate-fade-in">
+<div class="mb-8 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">deployed_code</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary leading-tight">AI Helper</h1>
+<p class="font-label-md text-label-md text-on-surface-variant leading-tight">Precision Logistics</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-2">
+<a class="group flex items-center gap-4 text-on-surface-variant dark:text-surface-variant px-4 py-3 hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-300 rounded-full font-label-md text-label-md hover:translate-x-1 hover:scale-[1.02]" href="#">
+<span class="material-symbols-outlined transition-colors duration-300 group-hover:text-primary">home</span>
+            Home
+        </a>
+<a class="flex items-center gap-4 bg-secondary-fixed dark:bg-secondary-container text-on-secondary-fixed dark:text-on-secondary-container rounded-full px-4 py-3 border-l-4 border-primary font-label-md text-label-md hover:translate-x-1 hover:scale-[1.02] transition-all duration-300 shadow-sm" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+            AI Chatbot
+        </a>
+<a class="group flex items-center gap-4 text-on-surface-variant dark:text-surface-variant px-4 py-3 hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-300 rounded-full font-label-md text-label-md hover:translate-x-1 hover:scale-[1.02]" href="#">
+<span class="material-symbols-outlined transition-colors duration-300 group-hover:text-primary">precision_manufacturing</span>
+            Delivery Predictor
+        </a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col ml-0 md:ml-64 h-full relative">
+<!-- TopNavBar (Mobile) -->
+<header class="md:hidden flex justify-between items-center w-full px-container-padding h-16 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline z-30 animate-fade-in">
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary">LogiAI Predict</h1>
+<div class="flex gap-4">
+<button class="text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full transition-all duration-300 active:scale-95"><span class="material-symbols-outlined">notifications</span></button>
+<button class="text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full transition-all duration-300 active:scale-95"><span class="material-symbols-outlined">settings</span></button>
+</div>
+</header>
+<!-- Desktop Header -->
+<div class="hidden md:flex justify-between items-center w-full px-container-padding py-4 border-b border-outline-variant/30 bg-surface/50 backdrop-blur-sm sticky top-0 z-20 animate-fade-in">
+<h2 class="font-title-md text-title-md text-on-surface">Analysis Session: Route Optimization</h2>
+<div class="flex gap-3">
+<button class="text-on-surface-variant hover:bg-surface-container-low hover:text-primary p-2 rounded-full transition-all duration-300 active:scale-95" title="Export Chat"><span class="material-symbols-outlined">download</span></button>
+<button class="text-on-surface-variant hover:bg-surface-container-low hover:text-error p-2 rounded-full transition-all duration-300 active:scale-95" title="Clear Context"><span class="material-symbols-outlined">delete_sweep</span></button>
+</div>
+</div>
+<!-- Chat History Area -->
+<div class="flex-1 overflow-y-auto px-container-padding py-section-gap space-y-8 scroll-smooth pb-32">
+<!-- User Message -->
+<div class="flex gap-4 max-w-4xl mx-auto items-start opacity-0 animate-slide-up stagger-1">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex-shrink-0 flex items-center justify-center text-on-secondary-container mt-1 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">person</span>
+</div>
+<div class="flex-1">
+<div class="font-body-lg text-body-lg text-on-surface whitespace-pre-wrap">Analyze the recent delays for fleet sector Alpha-7 over the past 48 hours and identify the primary bottlenecks. Present the raw data anomalies in a table format.</div>
+</div>
+</div>
+<!-- AI Response -->
+<div class="flex gap-4 max-w-4xl mx-auto items-start opacity-0 animate-slide-up stagger-2">
+<div class="w-8 h-8 rounded-full bg-primary flex-shrink-0 flex items-center justify-center text-on-primary mt-1 shadow-sm animate-thinking">
+<span class="material-symbols-outlined text-[18px]">smart_toy</span>
+</div>
+<div class="flex-1 space-y-6">
+<div class="font-body-lg text-body-lg text-on-surface">
+                    Based on the telemetry data from the last 48 hours for sector Alpha-7, I've identified three significant anomalies contributing to a 14% increase in average delivery times. The primary bottleneck appears to be unexpected dwell times at Hub C2, correlating with maintenance schedule overlaps.
+                    <br/><br/>
+                    Here is the structured breakdown of the critical data points:
+                </div>
+<!-- Structured Data Table -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.05),_0px_2px_4px_-1px_rgba(0,0,0,0.03)] overflow-hidden opacity-0 animate-slide-up stagger-3">
+<div class="bg-surface-container-low px-4 py-3 border-b border-outline-variant flex justify-between items-center">
+<span class="font-data-mono text-data-mono text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">database</span>
+                            Query_Result_Set_A7.json
+                        </span>
+<button class="text-on-surface-variant hover:text-primary transition-all duration-300 hover-pop active:scale-90">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface">
+<th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Vehicle ID</th>
+<th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Node</th>
+<th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Expected Dwell</th>
+<th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Actual Dwell</th>
+<th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Status</th>
+</tr>
+</thead>
+<tbody class="font-data-mono text-data-mono divide-y divide-outline-variant/50">
+<tr class="hover:bg-primary-container/10 transition-colors duration-200 cursor-default">
+<td class="px-4 py-3 text-on-surface font-semibold">TRK-8821</td>
+<td class="px-4 py-3 text-on-surface-variant">Hub C2</td>
+<td class="px-4 py-3 text-on-surface-variant">45m</td>
+<td class="px-4 py-3 text-error font-medium">124m</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-error-container text-on-error-container">Critical</span>
+</td>
+</tr>
+<tr class="hover:bg-primary-container/10 transition-colors duration-200 cursor-default bg-surface-bright">
+<td class="px-4 py-3 text-on-surface font-semibold">TRK-8845</td>
+<td class="px-4 py-3 text-on-surface-variant">Hub C2</td>
+<td class="px-4 py-3 text-on-surface-variant">45m</td>
+<td class="px-4 py-3 text-error font-medium">98m</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-tertiary-container text-on-tertiary-container">Warning</span>
+</td>
+</tr>
+<tr class="hover:bg-primary-container/10 transition-colors duration-200 cursor-default">
+<td class="px-4 py-3 text-on-surface font-semibold">V-901</td>
+<td class="px-4 py-3 text-on-surface-variant">Route 44</td>
+<td class="px-4 py-3 text-on-surface-variant">--</td>
+<td class="px-4 py-3 text-on-surface-variant">--</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-surface-container text-on-surface-variant">Offline</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="font-body-md text-body-md text-on-surface-variant flex gap-2 items-center opacity-0 animate-fade-in stagger-4">
+<span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>
+                    Analysis generated in 1.4s using predictive model v3.2.
+                </div>
+</div>
+</div>
+</div>
+<!-- Input Area (Fixed Bottom) -->
+<div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-background via-background to-transparent pt-10 pb-6 px-container-padding animate-slide-up stagger-3">
+<div class="max-w-3xl mx-auto relative group">
+<div class="absolute -inset-0.5 bg-gradient-to-r from-primary to-secondary opacity-10 rounded-full blur group-focus-within:opacity-30 transition duration-500"></div>
+<div class="relative flex items-center bg-surface-container-lowest border border-outline-variant focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 rounded-full shadow-[0px_10px_15px_-3px_rgba(0,0,0,0.05)] px-4 py-2 transition-all duration-300">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-all duration-300 shrink-0 hover:-translate-y-0.5 active:scale-90">
+<span class="material-symbols-outlined">attach_file</span>
+</button>
+<input class="flex-1 bg-transparent border-none focus:ring-0 font-body-md text-body-md text-on-surface placeholder-on-surface-variant/60 py-3 px-2 w-full outline-none" placeholder="Ask about logistics data, delays, or predict future bottlenecks..." type="text"/>
+<button class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 hover:bg-on-primary-container hover:-translate-y-0.5 transition-all duration-300 shadow-md active:scale-90">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">arrow_upward</span>
+</button>
+</div>
+<div class="text-center mt-3 font-label-md text-[11px] text-on-surface-variant/70">
+                LogiAI Predict can make mistakes. Always verify critical logistics decisions.
+            </div>
+</div>
+</div>
+</main>
+</body></html>

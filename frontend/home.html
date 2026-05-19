@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LogiAI Predict - Precision Logistics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        @keyframes slideInLeft { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes scaleIn { from { opacity: 0; transform: scale(0.95) translateY(30px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+        @keyframes shimmer { 0% { opacity: 0.7; } 50% { opacity: 1; } 100% { opacity: 0.7; } }
+        
+        .animate-sidebar { animation: slideInLeft 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+        .animate-hero-title { opacity: 0; animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.2s forwards; }
+        .animate-hero-sub { opacity: 0; animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.4s forwards; }
+        .animate-card-1 { opacity: 0; animation: scaleIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.6s forwards; }
+        .animate-card-2 { opacity: 0; animation: scaleIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.8s forwards; }
+        .ambient-shimmer { animation: shimmer 4s ease-in-out infinite; }
+        .transition-all-custom { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        
+        /* Hiệu ứng mượn từ file Chatbot và Predictor */
+        @keyframes pulseSoft { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 108, 73, 0.4); } 50% { transform: scale(1.05); box-shadow: 0 0 0 8px rgba(0, 108, 73, 0); } }
+        @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
+        .animate-thinking { animation: pulseSoft 2s infinite ease-in-out; }
+        .hover-pop:hover span { animation: pop 0.3s ease-in-out; }
+        .text-shimmer { background: linear-gradient(90deg, #006c49 0%, #10b981 50%, #006c49 100%); background-size: 200% auto; color: transparent; -webkit-background-clip: text; background-clip: text; animation: shimmer 3s linear infinite; }
+    }
+</style>
+<script id="tailwind-config">
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                "colors": {
+                    "surface-container": "#e5eeff",
+                    "on-tertiary-fixed-variant": "#842225",
+                    "secondary-fixed": "#dde1ff",
+                    "on-primary-container": "#00422b",
+                    "inverse-primary": "#4edea3",
+                    "tertiary-fixed": "#ffdad7",
+                    "on-tertiary-container": "#711419",
+                    "surface-container-low": "#eff4ff",
+                    "secondary-fixed-dim": "#b8c4ff",
+                    "on-background": "#0b1c30",
+                    "primary-fixed": "#6ffbbe",
+                    "surface-variant": "#d3e4fe",
+                    "surface": "#f8f9ff",
+                    "tertiary-fixed-dim": "#ffb3af",
+                    "primary": "#006c49",
+                    "tertiary": "#a43a3a",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed": "#002113",
+                    "outline-variant": "#bbcabf",
+                    "surface-container-high": "#dce9ff",
+                    "error-container": "#ffdad6",
+                    "secondary": "#3755c3",
+                    "inverse-on-surface": "#eaf1ff",
+                    "inverse-surface": "#213145",
+                    "on-secondary-fixed-variant": "#173bab",
+                    "primary-fixed-dim": "#4edea3",
+                    "on-primary-fixed-variant": "#005236",
+                    "surface-dim": "#cbdbf5",
+                    "outline": "#6c7a71",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-surface": "#0b1c30",
+                    "on-secondary-fixed": "#001453",
+                    "surface-bright": "#f8f9ff",
+                    "primary-container": "#10b981",
+                    "on-secondary-container": "#00217a",
+                    "secondary-container": "#708cfd",
+                    "on-surface-variant": "#3c4a42",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-fixed": "#410005",
+                    "on-tertiary": "#ffffff",
+                    "surface-tint": "#006c49",
+                    "on-error-container": "#93000a",
+                    "background": "#f8f9ff",
+                    "on-primary": "#ffffff",
+                    "tertiary-container": "#fc7c78",
+                    "on-error": "#ffffff",
+                    "error": "#ba1a1a"
+                },
+                "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem",
+                    "2xl": "1rem",
+                    "3xl": "1.5rem"
+                },
+                "spacing": {
+                    "section-gap": "32px",
+                    "unit": "4px",
+                    "container-padding": "24px",
+                    "gutter": "16px",
+                    "card-padding": "20px"
+                },
+                "fontFamily": {
+                    "display-lg": ["DM Sans"],
+                    "data-mono": ["Inter"],
+                    "headline-lg-mobile": ["DM Sans"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["DM Sans"],
+                    "title-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["DM Sans"],
+                    "body-lg": ["Inter"]
+                },
+                "fontSize": {
+                    "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                    "data-mono": ["14px", { "lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                    "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                    "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                    "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                    "title-md": ["18px", { "lineHeight": "28px", "fontWeight": "600" }],
+                    "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                    "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                    "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                }
+            }
+        }
+    }
+</script>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col md:flex-row antialiased">
+<nav class="hidden md:flex flex-col fixed left-0 top-0 h-full p-gutter w-64 z-40 bg-surface dark:bg-inverse-surface border-r border-outline-variant dark:border-outline animate-sidebar">
+<div class="mb-8 mt-4 px-4 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-3xl" style='font-variation-settings: "FILL" 1;'>dataset</span>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary">AI Helper</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Precision Logistics</p>
+</div>
+</div>
+<ul class="flex flex-col gap-2 font-label-md text-label-md">
+<li class="group">
+<a href="#" data-tab="home" onclick="switchTab('home', event)" class="nav-desktop-link flex items-center gap-4 bg-secondary-fixed dark:bg-secondary-container text-on-secondary-fixed dark:text-on-secondary-container rounded-full px-4 py-3 border-l-4 border-primary transition-all duration-300">
+<span class="material-symbols-outlined transition-colors duration-300">home</span>
+<span class="font-title-md text-title-md transition-colors duration-300">Home</span>
+</a>
+</li>
+<li class="group">
+<a href="#" data-tab="chatbot" onclick="switchTab('chatbot', event)" class="nav-desktop-link flex items-center gap-4 text-on-surface-variant dark:text-surface-variant px-4 py-3 hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-300 hover:translate-x-1 rounded-r-full group-hover:text-primary dark:group-hover:text-inverse-primary">
+<span class="material-symbols-outlined transition-colors duration-300">smart_toy</span>
+<span class="font-title-md text-title-md transition-colors duration-300">AI Chatbot</span>
+</a>
+</li>
+<li class="group">
+<a href="#" data-tab="predictor" onclick="switchTab('predictor', event)" class="nav-desktop-link flex items-center gap-4 text-on-surface-variant dark:text-surface-variant px-4 py-3 hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-300 hover:translate-x-1 rounded-r-full group-hover:text-primary dark:group-hover:text-inverse-primary">
+<span class="material-symbols-outlined transition-colors duration-300">precision_manufacturing</span>
+<span class="font-title-md text-title-md transition-colors duration-300">Delivery Predictor</span>
+</a>
+</li>
+</ul>
+<div class="mt-auto mb-4 px-4">
+<div class="flex items-center gap-3 py-3 border-t border-outline-variant pt-6">
+<img alt="User profile" class="w-10 h-10 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAcNCqRcdUwrAj1gsPN7xb213YYPrrzyfiVlhMfJnqmJyxUIGHwberUHf-3UwlJ323_lxxwHP1zwxpsoZ3VQLaqr44BPIEhAFRV3M6dPoSVCM7Q32dVTiv8oF5hUHqtdAbj-AaHvuyfA_VLlsWEEyHE0-gSrc6jS1HoL0ad97Fl4Tr2C5gjVMtvedqF70Dw2bMSlfHb4X4jUhVLLplAO3R289g9QkSfvgVfXiOQc_kplE5Oyiznm-3R7C23dPZXeKNx6RWqKYXMXIf"/>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Admin User</p>
+<p class="font-label-md text-label-md text-on-surface-variant">System Manager</p>
+</div>
+</div>
+</div>
+</nav>
+
+<header class="md:hidden flex justify-between items-center w-full px-container-padding h-16 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline fixed top-0 z-50">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">dataset</span>
+<span class="font-display-lg text-headline-md font-bold text-primary dark:text-inverse-primary">LogiAI Predict</span>
+</div>
+<div class="flex items-center gap-4 text-primary dark:text-primary-fixed-dim">
+<button class="hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors p-2 rounded-full"><span class="material-symbols-outlined">notifications</span></button>
+<button class="hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors p-2 rounded-full"><span class="material-symbols-outlined">settings</span></button>
+</div>
+</header>
+
+<main id="view-home" class="flex-1 md:ml-64 pt-16 md:pt-0 p-container-padding lg:p-[40px] flex flex-col items-center justify-center min-h-screen bg-surface-container-lowest transition-opacity duration-300">
+<div class="max-w-5xl w-full text-center mb-16 space-y-6 overflow-hidden">
+<h2 class="font-display-lg text-display-lg text-on-surface animate-hero-title">Predictive intelligence for global logistics.</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto animate-hero-sub">Leverage advanced machine learning to forecast delivery times, optimize routing, and resolve supply chain bottlenecks instantly.</p>
+</div>
+
+<div class="max-w-6xl w-full grid grid-cols-1 lg:grid-cols-2 gap-8">
+<div class="animate-card-1 group relative overflow-hidden rounded-3xl border border-outline-variant bg-surface-container-lowest shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.05),_0px_2px_4px_-1px_rgba(0,0,0,0.03)] hover:shadow-[0px_20px_25px_-5px_rgba(0,0,0,0.1),_0px_10px_10px_-5px_rgba(0,0,0,0.04)] hover:-translate-y-2 hover:scale-[1.02] transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] flex flex-col h-[500px]">
+<div class="absolute top-0 left-0 w-full h-2 bg-secondary-container z-10"></div>
+<div class="flex-1 p-8 flex flex-col justify-between relative z-20">
+<div>
+<div class="w-14 h-14 rounded-2xl bg-secondary-fixed flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-secondary text-3xl">smart_toy</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-3">AI Chatbot</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-6">Interact with our conversational logistics assistant to query real-time freight status, analyze carrier performance, and generate instant routing recommendations.</p>
+</div>
+<button onclick="switchTab('chatbot', event)" class="self-start px-6 py-3 bg-secondary text-on-secondary rounded-full font-title-md text-title-md hover:bg-on-secondary-container transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] flex items-center gap-2">
+                        Launch Assistant <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+<div class="h-[200px] w-full bg-cover bg-center border-t border-outline-variant relative overflow-hidden" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCRNAInscwtoT8vc2v3WzBYXxjPwkUnp_as92HYAtVV8SBAVIRkSz-wWC4RO7PNOSYHBbPKGWXVN7AlkvNxN6QaD5aG13JvLMdTCs7zkrYRwZw9tSFWmWlEm4P0IhLmVJjsom9eYjLgUTpBTVBM5UNPhkxoc3tFWDmt5DGTLzXt7EUkiDJYcTuYfgYJnvdq82JAaTTqJhJ0A79k2vley1DQ7bQOfeqANN3WKtqEHpJmjjmbFcu7ZJ_DNk800pizxyYMRnWGWtf5NXij");'>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/80 to-transparent z-10"></div>
+<div class="absolute inset-0 ambient-shimmer bg-white/5 mix-blend-overlay"></div>
+</div>
+</div>
+
+<div class="animate-card-2 group relative overflow-hidden rounded-3xl border border-outline-variant bg-surface-container-lowest shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.05),_0px_2px_4px_-1px_rgba(0,0,0,0.03)] hover:shadow-[0px_20px_25px_-5px_rgba(0,0,0,0.1),_0px_10px_10px_-5px_rgba(0,0,0,0.04)] hover:-translate-y-2 hover:scale-[1.02] transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] flex flex-col h-[500px]">
+<div class="absolute top-0 left-0 w-full h-2 bg-primary-container z-10"></div>
+<div class="flex-1 p-8 flex flex-col justify-between relative z-20">
+<div>
+<div class="w-14 h-14 rounded-2xl bg-primary-fixed flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary text-3xl">precision_manufacturing</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-3">Delivery Predictor</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-6">Input manual shipping parameters into our advanced ETA engine. Accurately forecast arrival times considering weather, port congestion, and historical transit data.</p>
+</div>
+<button onclick="switchTab('predictor', event)" class="self-start px-6 py-3 bg-primary text-on-primary rounded-full font-title-md text-title-md hover:bg-on-primary-container transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] flex items-center gap-2">
+                        Calculate ETA <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+<div class="h-[200px] w-full bg-cover bg-center border-t border-outline-variant relative overflow-hidden" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAlO2hoVKcQw6-uJzcLLtZTblqlY-QV6fPaK5eJiU9Eahzfz15M4nGInmtnM0679_7VIdffjM-xNskne0jzC_j2mVmeZCA034Y7-CBgJSyGfQpJpz7I0ttf3HtZF2qXzpfp5VlWUfFwtdHdRsD_EvaDZKQsyvcVhaa-iz_ep2dCUY9ARdHRz7ljQ2AfpX8sm8Sqhz17JAq5zccy5l1iBalG-K8ICOvGCWMjkJGT9Ec2CkGOt115i3PvWKqSpS5TWlHw8R0qjgEDF38n");'>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/80 to-transparent z-10"></div>
+<div class="absolute inset-0 ambient-shimmer bg-white/10 mix-blend-overlay"></div>
+</div>
+</div>
+</div>
+</main>
+
+<main id="view-chatbot" style="display: none;" class="flex-1 md:ml-64 pt-16 md:pt-0 flex flex-col h-screen w-full relative"></main>
+<main id="view-predictor" style="display: none;" class="flex-1 md:ml-64 pt-16 md:pt-0 flex flex-col h-screen overflow-y-auto w-full relative"></main>
+
+<nav class="md:hidden fixed bottom-0 w-full bg-surface border-t border-outline-variant flex justify-around items-center h-16 pb-safe z-50">
+<a href="#" data-tab="home" onclick="switchTab('home', event)" class="nav-mobile-link flex flex-col items-center justify-center w-full h-full text-primary font-semibold border-t-2 border-primary transition-colors duration-300">
+<span class="material-symbols-outlined text-xl mb-1" style='font-variation-settings: "FILL" 1;'>home</span>
+<span class="font-label-md text-[10px]">Home</span>
+</a>
+<a href="#" data-tab="chatbot" onclick="switchTab('chatbot', event)" class="nav-mobile-link flex flex-col items-center justify-center w-full h-full text-on-surface-variant hover:text-primary transition-colors duration-300">
+<span class="material-symbols-outlined text-xl mb-1">smart_toy</span>
+<span class="font-label-md text-[10px]">AI Chatbot</span>
+</a>
+<a href="#" data-tab="predictor" onclick="switchTab('predictor', event)" class="nav-mobile-link flex flex-col items-center justify-center w-full h-full text-on-surface-variant hover:text-primary transition-colors duration-300">
+<span class="material-symbols-outlined text-xl mb-1">precision_manufacturing</span>
+<span class="font-label-md text-[10px]">Predictor</span>
+</a>
+</nav>
+
+<script>
+    const initializedModules = {
+        chatbot: false,
+        predictor: false
+    };
+
+    async function switchTab(tabId, event) {
+        if (event) event.preventDefault();
+
+        const views = ['home', 'chatbot', 'predictor'];
+        
+        views.forEach(id => {
+            const el = document.getElementById('view-' + id);
+            if (el) el.style.display = 'none';
+        });
+
+        const targetContainer = document.getElementById('view-' + tabId);
+        if (!targetContainer) return;
+
+        if (targetContainer.innerHTML.trim() === "") {
+            targetContainer.innerHTML = `
+                <div class="flex items-center justify-center h-full w-full bg-surface py-20">
+                    <div class="text-lg font-medium text-on-surface-variant animate-pulse flex items-center gap-2">
+                        <span class="material-symbols-outlined animate-spin">sync</span> Đang nạp hệ thống...
+                    </div>
+                </div>`;
+            
+            try {
+                const fileName = tabId === 'chatbot' ? 'aichatbot.html' : 'predict.html';
+                const response = await fetch(fileName);
+                const htmlText = await response.text();
+                
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(htmlText, 'text/html');
+                const mainContent = doc.querySelector('main');
+                
+                if (mainContent) {
+                    targetContainer.innerHTML = mainContent.innerHTML;
+                } else {
+                    targetContainer.innerHTML = doc.body.innerHTML;
+                }
+
+                if (tabId === 'chatbot' && !initializedModules.chatbot) {
+                    initChatbotLogic(targetContainer);
+                    initializedModules.chatbot = true;
+                } else if (tabId === 'predictor' && !initializedModules.predictor) {
+                    initPredictorLogic(targetContainer);
+                    initializedModules.predictor = true;
+                }
+
+            } catch (error) {
+                targetContainer.innerHTML = `
+                    <div class="flex items-center justify-center h-full w-full text-error p-10 font-medium">
+                        <span class="material-symbols-outlined mr-2">error</span> Lỗi tải module: ${error.message}
+                    </div>`;
+            }
+        }
+
+        targetContainer.style.display = 'flex';
+
+        // Xử lý đổi class màu sắc cho menu trái
+        const desktopLinks = document.querySelectorAll('.nav-desktop-link');
+        const activeDesktopClasses = ['bg-secondary-fixed', 'dark:bg-secondary-container', 'text-on-secondary-fixed', 'dark:text-on-secondary-container', 'rounded-full', 'border-l-4', 'border-primary'];
+        const inactiveDesktopClasses = ['text-on-surface-variant', 'dark:text-surface-variant', 'hover:bg-surface-container-low', 'dark:hover:bg-surface-container-high', 'hover:translate-x-1', 'rounded-r-full', 'group-hover:text-primary', 'dark:group-hover:text-inverse-primary'];
+
+        desktopLinks.forEach(link => {
+            if (link.getAttribute('data-tab') === tabId) {
+                link.classList.remove(...inactiveDesktopClasses);
+                link.classList.add(...activeDesktopClasses);
+            } else {
+                link.classList.remove(...activeDesktopClasses);
+                link.classList.add(...inactiveDesktopClasses);
+            }
+        });
+    }
+
+    function initChatbotLogic(container) {
+        const chatInput = container.querySelector('input[type="text"]');
+        if (!chatInput) return;
+        
+        const sendBtn = chatInput.nextElementSibling;
+        const chatHistory = container.querySelector('.overflow-y-auto');
+
+        const sendMessage = () => {
+            const text = chatInput.value.trim();
+            if (!text) return;
+
+            const userMsg = `
+                <div class="flex gap-4 max-w-4xl mx-auto items-start animate-slide-up">
+                    <div class="w-8 h-8 rounded-full bg-secondary-container flex-shrink-0 flex items-center justify-center text-on-secondary-container mt-1 shadow-sm">
+                        <span class="material-symbols-outlined text-[18px]">person</span>
+                    </div>
+                    <div class="flex-1">
+                        <div class="font-body-lg text-body-lg text-on-surface whitespace-pre-wrap">${text}</div>
+                    </div>
+                </div>`;
+            chatHistory.insertAdjacentHTML('beforeend', userMsg);
+            chatInput.value = '';
+            chatHistory.scrollTop = chatHistory.scrollHeight;
+
+            setTimeout(() => {
+                const aiMsg = `
+                    <div class="flex gap-4 max-w-4xl mx-auto items-start animate-slide-up">
+                        <div class="w-8 h-8 rounded-full bg-primary flex-shrink-0 flex items-center justify-center text-on-primary mt-1 shadow-sm animate-thinking">
+                            <span class="material-symbols-outlined text-[18px]">smart_toy</span>
+                        </div>
+                        <div class="flex-1 space-y-6">
+                            <div class="font-body-lg text-body-lg text-on-surface">
+                                Đã ghi nhận yêu cầu: "${text}". Đang xử lý qua hệ thống XGBoost...
+                            </div>
+                        </div>
+                    </div>`;
+                chatHistory.insertAdjacentHTML('beforeend', aiMsg);
+                chatHistory.scrollTop = chatHistory.scrollHeight;
+            }, 1000);
+        };
+
+        if (sendBtn) sendBtn.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') sendMessage(); });
+    }
+
+    function initPredictorLogic(container) {
+        const btnPredict = container.querySelector('button[type="button"]');
+        if (!btnPredict) return;
+
+        btnPredict.addEventListener('click', async () => {
+            const sellerInput = container.querySelector('#seller-id');
+            const customerInput = container.querySelector('#customer-id');
+            const productInput = container.querySelector('#product-id');
+            
+            if(!sellerInput || !customerInput || !productInput) {
+                alert("Lỗi form UI: Không tìm thấy ô nhập liệu ID");
+                return;
+            }
+            
+            const sellerId = sellerInput.value.trim();
+            const customerId = customerInput.value.trim();
+            const productId = productInput.value.trim();
+
+            if (!sellerId || !customerId || !productId) {
+                alert("Vui lòng nhập đầy đủ các tham số mã ID!");
+                return;
+            }
+
+            const etaDisplay = container.querySelector('.text-shimmer');
+            const dateDisplay = container.querySelector('.grid > div:nth-child(1) .text-on-surface');
+            const distanceDisplay = container.querySelector('.grid > div:nth-child(2) .text-on-surface');
+
+            const originalBtnText = btnPredict.innerHTML;
+            btnPredict.innerHTML = '<span class="material-symbols-outlined animate-spin">refresh</span> Processing...';
+            if (etaDisplay) etaDisplay.innerText = '...';
+
+            try {
+                const response = await fetch('http://127.0.0.1:8000/api/v1/predict/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        seller_id: sellerId,
+                        customer_id: customerId,
+                        product_id: productId
+                    })
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    if (etaDisplay) etaDisplay.innerText = result.estimated_days;
+                    if (distanceDisplay) distanceDisplay.innerText = Number(result.distance_km).toLocaleString('en-US') + ' km';
+                    
+                    if (dateDisplay && result.estimated_delivery_date) {
+                        const dateObj = new Date(result.estimated_delivery_date);
+                        dateDisplay.innerText = dateObj.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+                    }
+                } else {
+                    alert("AI báo lỗi: " + (result.detail || "Dữ liệu không hợp lệ"));
+                    if (etaDisplay) etaDisplay.innerText = '0.0';
+                }
+            } catch (error) {
+                console.error(error);
+                alert("Lỗi kết nối tới Backend (Kiểm tra cổng 8000).");
+                if (etaDisplay) etaDisplay.innerText = '0.0';
+            } finally {
+                btnPredict.innerHTML = originalBtnText;
+            }
+        });
+    }
+</script>
+</body>
+</html>
